@@ -102,4 +102,7 @@ Auth documentada en [docs/adr/0002-jwt-admin-auth.md](docs/adr/0002-jwt-admin-au
 
 ## Presentación
 
-Notas para demo y consigna: [`specs/2026-06-trabajo-integrador/presentation-notes.md`](specs/2026-06-trabajo-integrador/presentation-notes.md) (incluye Fase 2 ecommerce).
+Notas completas para demo y defensa (español, archivos a mostrar, guión paso a paso):
+
+- **[`specs/2026-06-trabajo-integrador/notas-presentacion-completa.md`](specs/2026-06-trabajo-integrador/notas-presentacion-completa.md)** — documento principal
+- [`specs/2026-06-trabajo-integrador/presentation-notes.md`](specs/2026-06-trabajo-integrador/presentation-notes.md) — resumen corto (Fase 1 + Fase 2)
