@@ -1,0 +1,27 @@
+---
+description: Harness guardrails — boundaries and prohibited patterns
+alwaysApply: true
+---
+
+# Harness Guardrails
+
+## Prohibited
+
+- Do not commit secrets, `.env` files, API keys, or credentials.
+- Do not run `git push --force` to main/master or `git reset --hard origin`.
+- Do not hand-edit files under `docs/generated/` (regenerate instead).
+- Do not access SQLite or EF Core directly from the frontend.
+- Do not skip Business layer (Api must not reference Data directly).
+- Do not invent product features without a spec in `specs/`.
+- Do not disable tests or security checks to green the build.
+
+## Required
+
+- Run `make verify` before marking work done.
+- Non-trivial features: spec → plan → tasks → implement.
+- Architectural decisions: add ADR in `docs/adr/`.
+- Keep changes minimal and focused on the requested task.
+
+## Personal Overrides
+
+Developer-specific preferences belong in `CLAUDE.local.md` (gitignored), not in committed files.

@@ -1,0 +1,19 @@
+---
+description: Project context — read AGENTS.md before any task
+alwaysApply: true
+---
+
+# Project Context
+
+This repository follows **Harness Engineering** conventions for agent-assisted development.
+
+Before any task:
+
+1. Read [AGENTS.md](../../AGENTS.md) at the repository root.
+2. Load deeper docs from `docs/` only when the task requires them (progressive disclosure).
+3. For new features, create a spec in `specs/YYYY-MM-slug/` before writing code.
+4. Run `make verify` before claiming work is complete.
+
+Stack (planned): .NET 10 Web API, React (Vite), SQLite via EF Core, layered architecture.
+
+Human-facing README is in Spanish; agent operational docs are in English.

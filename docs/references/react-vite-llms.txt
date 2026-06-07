@@ -1,0 +1,82 @@
+# React + Vite — Agent Reference
+
+Patterns for Trabajo Integrador frontend. Docs: https://vite.dev/ , https://react.dev/
+
+## Scaffold (when ready)
+
+```bash
+npm create vite@latest frontend -- --template react-ts
+cd frontend && npm install
+```
+
+## Environment Variables
+
+File: `frontend/.env.development`
+
+```
+VITE_API_URL=http://localhost:5000
+```
+
+Access in code: `import.meta.env.VITE_API_URL`
+
+Only `VITE_*` vars are exposed to browser. Never put secrets here.
+
+## API Client Example
+
+```typescript
+const API_URL = import.meta.env.VITE_API_URL ?? '';
+
+export async function fetchProductos(): Promise<Producto[]> {
+  const res = await fetch(`${API_URL}/api/productos`);
+  if (!res.ok) throw new Error(`API error: ${res.status}`);
+  return res.json();
+}
+```
+
+## Dev Server
+
+```bash
+cd frontend && npm run dev
+```
+
+Default: http://localhost:5173 — configure CORS on API for this origin.
+
+## vite.config.ts Proxy (optional)
+
+```typescript
+export default defineConfig({
+  server: {
+    proxy: {
+      '/api': { target: 'http://localhost:5000', changeOrigin: true },
+    },
+  },
+});
+```
+
+If using proxy, API calls can use relative `/api/...` paths.
+
+## Scripts (typical package.json)
+
+```json
+{
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "test": "vitest",
+    "lint": "eslint ."
+  }
+}
+```
+
+## Component Structure
+
+- Pages in `src/pages/`
+- Reusable UI in `src/components/`
+- Types mirroring API DTOs in `src/types/`
+
+## Rules
+
+- No direct DB access
+- Handle loading/error states for async data
+- TypeScript strict mode

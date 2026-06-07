@@ -1,0 +1,80 @@
+# EF Core + SQLite — Agent Reference
+
+Patterns aligned with facultad practico-03. Full docs: https://learn.microsoft.com/ef/core/
+
+## DbContext
+
+```csharp
+public class AppDbContext : DbContext
+{
+    public AppDbContext(DbContextOptions<AppDbContext> options) : base(options) { }
+    public DbSet<Producto> Productos => Set<Producto>();
+
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        modelBuilder.Entity<Producto>(e =>
+        {
+            e.HasKey(p => p.Id);
+            e.Property(p => p.Nombre).IsRequired().HasMaxLength(200);
+        });
+    }
+}
+```
+
+## SQLite Registration (ContentRootPath)
+
+```csharp
+var dbPath = Path.Combine(builder.Environment.ContentRootPath, "app.db");
+builder.Services.AddDbContext<AppDbContext>(options =>
+    options.UseSqlite($"Data Source={dbPath}"));
+```
+
+Connection string in appsettings.json is optional when using explicit path above.
+
+## Repository Pattern
+
+```csharp
+public interface IProductoRepositorio
+{
+    Task<IReadOnlyList<Producto>> ListarAsync(CancellationToken ct = default);
+    Task<Producto?> ObtenerPorIdAsync(int id, CancellationToken ct = default);
+    Task AgregarAsync(Producto producto, CancellationToken ct = default);
+    Task GuardarCambiosAsync(CancellationToken ct = default);
+}
+```
+
+Implement in Data project; inject into Business services.
+
+## Migrations
+
+Prerequisites: `dotnet tool install --global dotnet-ef`
+
+```bash
+export PATH="$PATH:$HOME/.dotnet/tools"
+
+dotnet ef migrations add Initial \
+  --project backend/src/Data/Data.csproj \
+  --startup-project backend/src/Api/Api.csproj \
+  --output-dir Migrations
+
+dotnet ef database update \
+  --project backend/src/Data/Data.csproj \
+  --startup-project backend/src/Api/Api.csproj
+```
+
+## Packages (Data project)
+
+```xml
+<PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.*" />
+<PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.*">
+  <PrivateAssets>all</PrivateAssets>
+</PackageReference>
+```
+
+## Regenerate docs/generated/db-schema.md
+
+After model changes, update generated schema doc from entity definitions.
+
+## .gitignore
+
+Ignore `*.db`, `*.db-shm`, `*.db-wal` at repo root and Api project folder.

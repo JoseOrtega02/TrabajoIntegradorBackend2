@@ -1,0 +1,45 @@
+# Build outputs
+bin/
+obj/
+dist/
+build/
+
+# Dependencies
+node_modules/
+
+# Database
+*.db
+*.db-shm
+*.db-wal
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# IDE
+.vs/
+.vscode/
+*.user
+*.suo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Agent local overrides
+CLAUDE.local.md
+.claude/settings.local.json
+.claude/.last_*
+.claude/checkpoints/
+.claude/shell-snapshots/
+.opencode/local/
+.codex/auth.json
+.cursor/settings.local.json
+
+# Agent scratch (working notes during implementation)
+specs/*/scratch.md
+
+# Logs
+*.log
+npm-debug.log*

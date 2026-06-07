@@ -1,0 +1,73 @@
+# ASP.NET Core Web API — Agent Reference
+
+Curated patterns for Trabajo Integrador backend. Full docs: https://learn.microsoft.com/aspnet/core/
+
+## Minimal API / Web API Setup
+
+```csharp
+var builder = WebApplication.CreateBuilder(args);
+builder.Services.AddControllers();
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen();
+// Register Business + Data services here
+var app = builder.Build();
+if (app.Environment.IsDevelopment()) { app.UseSwagger(); app.UseSwaggerUI(); }
+app.UseHttpsRedirection();
+app.UseCors("DevCors");
+app.MapControllers();
+app.Run();
+```
+
+## CORS for Vite Dev Server
+
+```csharp
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("DevCors", policy =>
+        policy.WithOrigins("http://localhost:5173")
+              .AllowAnyHeader()
+              .AllowAnyMethod());
+});
+```
+
+## Controller Pattern
+
+```csharp
+[ApiController]
+[Route("api/[controller]")]
+public class ProductosController : ControllerBase
+{
+    private readonly IProductoServicio _servicio;
+    public ProductosController(IProductoServicio servicio) => _servicio = servicio;
+
+    [HttpGet]
+    public async Task<ActionResult<IEnumerable<ProductoDto>>> Get(CancellationToken ct)
+        => Ok(await _servicio.ListarAsync(ct));
+}
+```
+
+## DI Registration
+
+Register in Api `Program.cs` or extension method:
+
+```csharp
+builder.Services.AddScoped<IProductoRepositorio, ProductoRepositorio>();
+builder.Services.AddScoped<IProductoServicio, ProductoServicio>();
+builder.Services.AddDbContext<AppDbContext>(options => /* sqlite */);
+```
+
+## ProblemDetails Errors
+
+Use `Results.Problem()` or `[ProducesResponseType(typeof(ProblemDetails), 400)]`.
+
+## Project References
+
+Api.csproj → Business.csproj → Data.csproj only.
+
+## Launch
+
+```bash
+dotnet run --project backend/src/Api/Api.csproj
+```
+
+Typical URLs: https://localhost:7xxx, http://localhost:5xxx
