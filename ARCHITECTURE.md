@@ -75,4 +75,4 @@ This avoids path bugs when `dotnet run` is invoked from different working direct
 
 ## Current Status
 
-**Harness only** — app folders (`backend/`, `frontend/`) are documented but not yet scaffolded. When requirements arrive, scaffold following this document and extend `Makefile` / `scripts/verify.sh`.
+**App scaffolded** — layered backend (`backend/src/Api`, `Business`, `Data`) and React frontend (`frontend/`) implement Producto ABM per `specs/2026-06-trabajo-integrador/`. Run `make dev` for local development and `make verify` before marking work complete.

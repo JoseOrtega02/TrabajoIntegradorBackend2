@@ -6,13 +6,13 @@ Index of product specifications. Detailed specs live in `specs/` during active d
 
 | Spec | Status | Path |
 |------|--------|------|
-| _None yet_ | — | Awaiting requirements |
+| Trabajo Integrador — ABM Productos | Shipped | [specs/2026-06-trabajo-integrador/spec.md](../../specs/2026-06-trabajo-integrador/spec.md) |
 
 ## Completed Specs
 
 | Spec | Completed | Notes |
 |------|-----------|-------|
-| _None yet_ | — | — |
+| Trabajo Integrador — ABM Productos | 2026-06-07 | REST API + layered backend + React frontend |
 
 ## Creating a New Spec
 

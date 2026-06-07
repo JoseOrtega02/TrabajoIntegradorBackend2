@@ -6,7 +6,6 @@ Known technical debt and cleanup items. Agents may pick items here for dedicated
 
 | ID | Area | Description | Priority |
 |----|------|-------------|----------|
-| TD-001 | Scaffold | Backend + frontend not yet created | High |
 | TD-002 | CI | No GitHub Actions workflow | Medium |
 | TD-003 | Tests | No test projects | Medium |
 | TD-004 | ADR | Layered architecture not yet recorded as ADR | Low |
@@ -15,7 +14,7 @@ Known technical debt and cleanup items. Agents may pick items here for dedicated
 
 | ID | Resolution | Date |
 |----|------------|------|
-| — | — | — |
+| TD-001 | Backend + frontend scaffolded with Producto ABM | 2026-06-07 |
 
 ## How to Add
 

@@ -1,29 +1,25 @@
 # Database Schema (Generated)
 
-> **Do not edit by hand.** Regenerate from EF Core model after scaffold.
+> Regenerated from EF Core model after scaffold.
 
-## Status
+## Migration
 
-Application not scaffolded. No entities defined yet.
+- **Name:** `Initial`
+- **Date:** 2026-06-07
+- **Path:** `backend/src/Data/Migrations/20260607201422_Initial.cs`
 
-## Expected Regeneration Process
+## Tables
 
-After backend Data project exists:
-
-1. Run migrations or inspect `DbContext` and entities.
-2. Agent updates this file with tables, columns, keys, and relationships.
-3. Include migration name and date in a header comment.
-
-## Placeholder
-
-```
-No tables yet.
-```
-
-When populated, format as markdown tables per entity:
-
-### ExampleEntity
+### Productos
 
 | Column | Type | Nullable | Notes |
 |--------|------|----------|-------|
-| Id | int | No | PK |
+| Id | INTEGER | No | PK, autoincrement |
+| Nombre | TEXT(200) | No | Required |
+| Precio | TEXT (decimal 18,2) | No | SQLite stores decimal as TEXT |
+
+## DbContext
+
+- **Class:** `Data.AppDbContext`
+- **DbSet:** `Productos`
+- **Database file:** `backend/src/Api/app.db` (via `ContentRootPath`)

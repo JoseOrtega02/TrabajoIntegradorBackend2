@@ -2,7 +2,7 @@
 
 Proyecto integrador de la facultad: backend **.NET 10 Web API**, frontend **React (Vite)** y base de datos **SQLite** con Entity Framework Core.
 
-> Los requisitos funcionales del producto se definirán en una etapa posterior. Por ahora el repositorio contiene el **harness de ingeniería** para desarrollo asistido por agentes de IA.
+> El repositorio incluye el **harness de ingeniería** y la app **ABM de Productos** (API REST en capas + frontend React). La spec está en [`specs/2026-06-trabajo-integrador/`](specs/2026-06-trabajo-integrador/).
 
 ## Stack planificado
 
@@ -55,6 +55,13 @@ make lint     # Lint/format (cuando exista la app)
 
 Guía para humanos: [docs/product-specs/README.md](docs/product-specs/README.md).
 
-## Próximos pasos
+## Ejecutar la app
 
-Cuando compartas los requisitos del trabajo integrador, se creará la spec correspondiente y se scaffoldará `backend/` y `frontend/` según la arquitectura documentada.
+```bash
+make dev
+```
+
+- API: http://localhost:5005 (Swagger en `/swagger`)
+- Frontend: http://localhost:5173
+
+Notas para la presentación: [`specs/2026-06-trabajo-integrador/presentation-notes.md`](specs/2026-06-trabajo-integrador/presentation-notes.md)
