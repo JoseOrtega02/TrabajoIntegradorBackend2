@@ -130,5 +130,14 @@ Endpoints:
 | `backend/src/Api/Controllers/ProductosController.cs` | HTTP boundary |
 | `backend/src/Business/Services/ProductoServicio.cs` | ABM + validación |
 | `backend/src/Data/Repositories/ProductoRepositorio.cs` | Persistencia |
-| `frontend/src/pages/ProductosPage.tsx` | UI CRUD |
-| `docs/generated/db-schema.md` | Esquema generado |
+| `frontend/src/pages/AdminProductsPage.tsx` | UI CRUD admin |
+
+---
+
+## 8. Fase 2 — Ecommerce brutalista
+
+- Tienda pública con **grid bento** en `/`
+- Carrito + checkout simulado (`/carrito`, `/checkout`)
+- Login admin JWT en `/admin/login` (dev: `admin` / `Admin123!`)
+- Upload de imágenes → `/uploads/productos/`
+- Spec: [`specs/2026-06-ecommerce-brutalist/spec.md`](../2026-06-ecommerce-brutalist/spec.md)

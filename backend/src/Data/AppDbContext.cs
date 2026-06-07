@@ -17,6 +17,8 @@ public class AppDbContext : DbContext
         {
             entity.HasKey(producto => producto.Id);
             entity.Property(producto => producto.Nombre).IsRequired().HasMaxLength(200);
+            entity.Property(producto => producto.Descripcion).HasMaxLength(500);
+            entity.Property(producto => producto.ImagenUrl).HasMaxLength(500);
             entity.Property(producto => producto.Precio).HasPrecision(18, 2);
         });
     }

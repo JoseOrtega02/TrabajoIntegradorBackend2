@@ -16,24 +16,26 @@ Track quality and completeness by domain and architectural layer. Update as the 
 
 | Domain | Grade | Notes |
 |--------|-------|-------|
-| Producto ABM | B | Full CRUD via API + React UI; no automated tests yet |
+| Producto ABM | B | JWT-protected admin CRUD + image upload |
+| Brutalist storefront | B | Bento grid catalog, detail, cart, checkout summary |
+| Admin auth | B | Seeded JWT admin; no refresh tokens |
 
 ## Architectural Layers
 
 | Layer | Grade | Notes |
 |-------|-------|-------|
 | Harness | B | Scaffold complete |
-| Api | B | ProductosController, Swagger, CORS, DI |
-| Business | B | ProductoServicio with validation |
-| Data | B | EF Core + SQLite + Initial migration |
-| Frontend | B | ProductosPage CRUD UI |
+| Api | B | Productos + Auth controllers, Swagger, CORS, static files, JWT |
+| Business | B | ProductoServicio + AuthServicio |
+| Data | B | EF Core + SQLite + migrations + seed |
+| Frontend | B | React Router, brutalist UI, cart, admin |
 | Tests | D | Not scaffolded |
 | CI | D | Not configured |
 
 ## Gaps to Close
 
 1. Add unit tests for Business layer
-2. Add API integration tests
+2. Add API integration tests (auth + upload)
 3. Add frontend component tests
 4. Configure GitHub Actions verify workflow
 

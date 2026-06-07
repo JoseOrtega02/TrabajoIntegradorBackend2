@@ -2,7 +2,7 @@
 
 Proyecto integrador de la facultad: backend **.NET 10 Web API**, frontend **React (Vite)** y base de datos **SQLite** con Entity Framework Core.
 
-> El repositorio incluye el **harness de ingeniería** y la app **ABM de Productos** (API REST en capas + frontend React). La spec está en [`specs/2026-06-trabajo-integrador/`](specs/2026-06-trabajo-integrador/).
+> El repositorio incluye el **harness de ingeniería**, el ABM en capas y un **ecommerce brutalista** (bento grid, carrito, JWT admin, imágenes). Specs en [`specs/`](specs/).
 
 ## Stack planificado
 
@@ -62,6 +62,7 @@ make dev
 ```
 
 - API: http://localhost:5005 (Swagger en `/swagger`)
-- Frontend: http://localhost:5173
+- Frontend: http://localhost:5173 (tienda brutalista)
+- Admin: http://localhost:5173/admin/login — usuario `admin`, contraseña `Admin123!`
 
 Notas para la presentación: [`specs/2026-06-trabajo-integrador/presentation-notes.md`](specs/2026-06-trabajo-integrador/presentation-notes.md)

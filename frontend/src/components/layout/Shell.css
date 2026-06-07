@@ -1,0 +1,64 @@
+.shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+}
+
+.shell-header {
+  margin: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: center;
+}
+
+.shell-logo {
+  text-decoration: none;
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+}
+
+.shell-logo span {
+  background: var(--accent);
+  padding: 0 0.35rem;
+}
+
+.shell-tagline {
+  margin: 0.35rem 0 0;
+  font-size: 0.85rem;
+}
+
+.shell-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.shell-link {
+  text-decoration: none;
+  font-weight: 700;
+  text-transform: uppercase;
+  border-bottom: 3px solid transparent;
+}
+
+.shell-link:hover {
+  border-bottom-color: var(--ink);
+}
+
+.shell-main {
+  padding: 0 1rem 2rem;
+}
+
+.shell-footer {
+  margin: 0 1rem 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+}

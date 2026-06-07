@@ -12,6 +12,10 @@ node_modules/
 *.db-shm
 *.db-wal
 
+# Uploaded product images (keep folder structure)
+backend/src/Api/wwwroot/uploads/productos/*
+!backend/src/Api/wwwroot/uploads/productos/.gitkeep
+
 # Environment and secrets
 .env
 .env.*

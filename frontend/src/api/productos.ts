@@ -1,49 +1,45 @@
 import type { ActualizarProducto, CrearProducto, Producto } from '../types/producto';
-
-const API_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:5005';
-
-async function handleResponse<T>(response: Response): Promise<T> {
-  if (!response.ok) {
-    const text = await response.text();
-    throw new Error(text || `Error HTTP ${response.status}`);
-  }
-
-  if (response.status === 204) {
-    return undefined as T;
-  }
-
-  return (await response.json()) as T;
-}
+import { apiFetch } from './client';
 
 export async function listarProductos(): Promise<Producto[]> {
-  const response = await fetch(`${API_URL}/api/productos`);
-  return handleResponse<Producto[]>(response);
+  return apiFetch<Producto[]>('/api/productos');
 }
 
-export async function crearProducto(dto: CrearProducto): Promise<Producto> {
-  const response = await fetch(`${API_URL}/api/productos`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(dto),
-  });
-  return handleResponse<Producto>(response);
+export async function obtenerProducto(id: number): Promise<Producto> {
+  return apiFetch<Producto>(`/api/productos/${id}`);
+}
+
+export async function crearProducto(dto: CrearProducto, token: string): Promise<Producto> {
+  return apiFetch<Producto>(
+    '/api/productos',
+    { method: 'POST', body: JSON.stringify(dto) },
+    token,
+  );
 }
 
 export async function actualizarProducto(
   id: number,
   dto: ActualizarProducto,
+  token: string,
 ): Promise<Producto> {
-  const response = await fetch(`${API_URL}/api/productos/${id}`, {
-    method: 'PUT',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(dto),
-  });
-  return handleResponse<Producto>(response);
+  return apiFetch<Producto>(
+    `/api/productos/${id}`,
+    { method: 'PUT', body: JSON.stringify(dto) },
+    token,
+  );
 }
 
-export async function eliminarProducto(id: number): Promise<void> {
-  const response = await fetch(`${API_URL}/api/productos/${id}`, {
-    method: 'DELETE',
-  });
-  await handleResponse<void>(response);
+export async function eliminarProducto(id: number, token: string): Promise<void> {
+  await apiFetch<void>(`/api/productos/${id}`, { method: 'DELETE' }, token);
+}
+
+export async function subirImagen(id: number, archivo: File, token: string): Promise<Producto> {
+  const formData = new FormData();
+  formData.append('archivo', archivo);
+
+  return apiFetch<Producto>(
+    `/api/productos/${id}/imagen`,
+    { method: 'POST', body: formData },
+    token,
+  );
 }

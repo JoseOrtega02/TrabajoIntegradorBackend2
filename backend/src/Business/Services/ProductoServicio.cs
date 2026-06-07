@@ -33,11 +33,12 @@ public class ProductoServicio : IProductoServicio
 
     public async Task<ProductoDto> CrearAsync(CrearProductoDto dto, CancellationToken cancellationToken = default)
     {
-        Validar(dto.Nombre, dto.Precio);
+        Validar(dto.Nombre, dto.Precio, dto.Descripcion);
 
         var producto = new Producto
         {
             Nombre = dto.Nombre.Trim(),
+            Descripcion = string.IsNullOrWhiteSpace(dto.Descripcion) ? null : dto.Descripcion.Trim(),
             Precio = dto.Precio
         };
 
@@ -52,7 +53,7 @@ public class ProductoServicio : IProductoServicio
         ActualizarProductoDto dto,
         CancellationToken cancellationToken = default)
     {
-        Validar(dto.Nombre, dto.Precio);
+        Validar(dto.Nombre, dto.Precio, dto.Descripcion);
 
         var producto = await _repositorio.ObtenerPorIdAsync(id, cancellationToken);
         if (producto is null)
@@ -61,8 +62,26 @@ public class ProductoServicio : IProductoServicio
         }
 
         producto.Nombre = dto.Nombre.Trim();
+        producto.Descripcion = string.IsNullOrWhiteSpace(dto.Descripcion) ? null : dto.Descripcion.Trim();
         producto.Precio = dto.Precio;
 
+        await _repositorio.GuardarCambiosAsync(cancellationToken);
+
+        return MapToDto(producto);
+    }
+
+    public async Task<ProductoDto> ActualizarImagenAsync(
+        int id,
+        string imagenUrl,
+        CancellationToken cancellationToken = default)
+    {
+        var producto = await _repositorio.ObtenerPorIdAsync(id, cancellationToken);
+        if (producto is null)
+        {
+            throw new ProductoNoEncontradoException(id);
+        }
+
+        producto.ImagenUrl = imagenUrl;
         await _repositorio.GuardarCambiosAsync(cancellationToken);
 
         return MapToDto(producto);
@@ -82,10 +101,15 @@ public class ProductoServicio : IProductoServicio
 
     private static ProductoDto MapToDto(Producto producto)
     {
-        return new ProductoDto(producto.Id, producto.Nombre, producto.Precio);
+        return new ProductoDto(
+            producto.Id,
+            producto.Nombre,
+            producto.Descripcion,
+            producto.Precio,
+            producto.ImagenUrl);
     }
 
-    private static void Validar(string nombre, decimal precio)
+    private static void Validar(string nombre, decimal precio, string? descripcion)
     {
         if (string.IsNullOrWhiteSpace(nombre))
         {
@@ -95,6 +119,11 @@ public class ProductoServicio : IProductoServicio
         if (precio <= 0)
         {
             throw new ValidacionException("El precio debe ser mayor a cero.");
+        }
+
+        if (descripcion?.Length > 500)
+        {
+            throw new ValidacionException("La descripción no puede superar 500 caracteres.");
         }
     }
 }

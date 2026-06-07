@@ -6,13 +6,14 @@ Index of product specifications. Detailed specs live in `specs/` during active d
 
 | Spec | Status | Path |
 |------|--------|------|
-| Trabajo Integrador — ABM Productos | Shipped | [specs/2026-06-trabajo-integrador/spec.md](../../specs/2026-06-trabajo-integrador/spec.md) |
+| Brutalist Ecommerce + Auth | Shipped | [specs/2026-06-ecommerce-brutalist/spec.md](../../specs/2026-06-ecommerce-brutalist/spec.md) |
 
 ## Completed Specs
 
 | Spec | Completed | Notes |
 |------|-----------|-------|
 | Trabajo Integrador — ABM Productos | 2026-06-07 | REST API + layered backend + React frontend |
+| Brutalist Ecommerce + Auth | 2026-06-07 | Storefront, cart, JWT admin, image upload |
 
 ## Creating a New Spec
 

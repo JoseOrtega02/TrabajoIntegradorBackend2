@@ -1,0 +1,143 @@
+:root {
+  --bg: #f4f0e8;
+  --ink: #000000;
+  --accent: #ff4d00;
+  --accent-alt: #ffe600;
+  --surface: #ffffff;
+  --border: 4px solid var(--ink);
+  --shadow: 6px 6px 0 var(--ink);
+  --font-display: 'Arial Black', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'Courier New', Courier, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-mono);
+}
+
+a {
+  color: inherit;
+}
+
+.brutal-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+.brutal-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+}
+
+.brutal-subtitle {
+  margin: 0.75rem 0 0;
+  max-width: 48ch;
+  font-size: 0.95rem;
+}
+
+.brutal-panel {
+  border: var(--border);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  padding: 1.25rem;
+}
+
+.brutal-btn {
+  border: var(--border);
+  background: var(--accent);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 0.75rem 1rem;
+  cursor: pointer;
+  box-shadow: 4px 4px 0 var(--ink);
+  transition: transform 0.1s ease;
+}
+
+.brutal-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+.brutal-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.brutal-btn.secondary {
+  background: var(--accent-alt);
+}
+
+.brutal-btn.ghost {
+  background: var(--surface);
+}
+
+.brutal-btn.danger {
+  background: #ff2d2d;
+}
+
+.brutal-input,
+.brutal-textarea {
+  width: 100%;
+  border: 3px solid var(--ink);
+  background: var(--surface);
+  padding: 0.75rem;
+  font: inherit;
+}
+
+.brutal-textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.brutal-label {
+  display: grid;
+  gap: 0.35rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+}
+
+.brutal-alert {
+  border: var(--border);
+  background: #ff2d2d;
+  color: var(--ink);
+  padding: 0.75rem 1rem;
+  font-weight: 700;
+}
+
+.brutal-success {
+  border: var(--border);
+  background: #7dff7d;
+  padding: 1rem;
+  box-shadow: var(--shadow);
+}
+
+.brutal-muted {
+  opacity: 0.7;
+}
+
+.brutal-grid-form {
+  display: grid;
+  gap: 1rem;
+}
+
+.brutal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
