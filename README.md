@@ -85,7 +85,7 @@ make dev
 | Admin login | http://localhost:5173/admin/login |
 | API / Swagger | http://localhost:5005/swagger |
 
-**Credenciales admin (solo desarrollo):** usuario `admin`, contraseña `Admin123!` (configuradas en `backend/src/Api/appsettings.json`).
+**Credenciales admin (solo desarrollo):** usuario `admin`, contraseña `Admin123!` (configuradas en `backend/src/Api/appsettings.json`). En el primer arranque se crea el usuario admin en SQLite con la contraseña hasheada con BCrypt; el valor en config solo se usa para el seed inicial.
 
 ## API (resumen)
 

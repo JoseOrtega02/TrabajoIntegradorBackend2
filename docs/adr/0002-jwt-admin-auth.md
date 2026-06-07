@@ -10,10 +10,12 @@ The ecommerce storefront is public, but product mutations and image uploads must
 
 ## Decision
 
-Use **JWT Bearer tokens** with a **single seeded admin** configured in `appsettings`:
+Use **JWT Bearer tokens** with a **single seeded admin** stored in SQLite:
 
-- `POST /api/auth/login` validates username/password (plain comparison in Development; BCrypt-ready pattern via config)
-- Token includes `Admin` role claim
+- Admin row in `Usuarios` table; password stored as **BCrypt hash** (never plain text)
+- `Admin:Username` / `Admin:Password` in `appsettings` bootstrap the initial admin on first startup only
+- `POST /api/auth/login` loads user from DB and verifies password with BCrypt
+- Token includes `Admin` role claim from stored user
 - Mutating product endpoints require `[Authorize(Roles = "Admin")]`
 - Frontend stores token in `sessionStorage` and sends `Authorization: Bearer` header
 

@@ -1,5 +1,8 @@
 namespace Business.Auth;
 
+/// <summary>
+/// Bootstrap credentials for seeding the initial admin user. Not used at login time.
+/// </summary>
 public class AdminSettings
 {
     public const string SectionName = "Admin";

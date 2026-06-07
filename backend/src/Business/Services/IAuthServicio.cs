@@ -4,5 +4,5 @@ namespace Business.Services;
 
 public interface IAuthServicio
 {
-    LoginResponseDto? Login(LoginRequestDto request);
+    Task<LoginResponseDto?> LoginAsync(LoginRequestDto request, CancellationToken cancellationToken = default);
 }

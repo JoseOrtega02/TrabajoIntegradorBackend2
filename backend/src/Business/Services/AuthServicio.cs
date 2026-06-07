@@ -3,6 +3,7 @@ using System.Security.Claims;
 using System.Text;
 using Business.Auth;
 using Business.Dtos;
+using Data.Repositories;
 using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
 
@@ -10,37 +11,42 @@ namespace Business.Services;
 
 public class AuthServicio : IAuthServicio
 {
-    private readonly AdminSettings _admin;
+    private readonly IUsuarioRepositorio _usuarioRepositorio;
+    private readonly IPasswordHasher _passwordHasher;
     private readonly JwtSettings _jwt;
 
-    public AuthServicio(IOptions<AdminSettings> admin, IOptions<JwtSettings> jwt)
+    public AuthServicio(
+        IUsuarioRepositorio usuarioRepositorio,
+        IPasswordHasher passwordHasher,
+        IOptions<JwtSettings> jwt)
     {
-        _admin = admin.Value;
+        _usuarioRepositorio = usuarioRepositorio;
+        _passwordHasher = passwordHasher;
         _jwt = jwt.Value;
     }
 
-    public LoginResponseDto? Login(LoginRequestDto request)
+    public async Task<LoginResponseDto?> LoginAsync(LoginRequestDto request, CancellationToken cancellationToken = default)
     {
-        if (!string.Equals(request.Username, _admin.Username, StringComparison.Ordinal) ||
-            !string.Equals(request.Password, _admin.Password, StringComparison.Ordinal))
+        var usuario = await _usuarioRepositorio.ObtenerPorUsernameAsync(request.Username, cancellationToken);
+        if (usuario is null || !_passwordHasher.Verify(request.Password, usuario.PasswordHash))
         {
             return null;
         }
 
         var expiresAt = DateTime.UtcNow.AddMinutes(_jwt.ExpiresMinutes);
-        var token = GenerateToken(expiresAt);
+        var token = GenerateToken(usuario.Username, usuario.Role, expiresAt);
         return new LoginResponseDto(token, expiresAt);
     }
 
-    private string GenerateToken(DateTime expiresAt)
+    private string GenerateToken(string username, string role, DateTime expiresAt)
     {
         var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_jwt.Key));
         var credentials = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
 
         var claims = new[]
         {
-            new Claim(ClaimTypes.Name, _admin.Username),
-            new Claim(ClaimTypes.Role, "Admin")
+            new Claim(ClaimTypes.Name, username),
+            new Claim(ClaimTypes.Role, role)
         };
 
         var token = new JwtSecurityToken(

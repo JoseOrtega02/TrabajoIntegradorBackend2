@@ -21,13 +21,15 @@ Security guidelines for Trabajo Integrador.
 
 ## Authentication
 
-**Implemented:** JWT Bearer with seeded admin (development credentials in `appsettings.json`).
+**Implemented:** JWT Bearer with seeded admin stored in SQLite (BCrypt-hashed password).
 
 - ADR: @docs/adr/0002-jwt-admin-auth.md
-- Spec: @specs/2026-06-ecommerce-brutalist/spec.md
+- Spec: @specs/2026-06-admin-db-auth/spec.md
+- Admin user persisted in `Usuarios` table; password stored as BCrypt hash (never plain text).
+- `Admin:Password` in config is **bootstrap-only** — used once to seed the initial admin on first startup.
 - Public GET on products; POST/PUT/DELETE and image upload require `Admin` role.
 - JWT stored in frontend `sessionStorage` — acceptable for dev/demo; use httpOnly cookies or short-lived tokens in production.
-- Rotate `Jwt:Key` and admin password via user secrets / env vars before any public deployment.
+- Rotate `Jwt:Key` and bootstrap admin password via user secrets / env vars before any public deployment.
 - Validate uploaded file type and size on the server (jpg/png/webp, 5MB limit).
 
 ## Agent Guardrails

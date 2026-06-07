@@ -18,9 +18,11 @@ public class AuthController : ControllerBase
     [HttpPost("login")]
     [ProducesResponseType(typeof(LoginResponseDto), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
-    public ActionResult<LoginResponseDto> Login([FromBody] LoginRequestDto request)
+    public async Task<ActionResult<LoginResponseDto>> Login(
+        [FromBody] LoginRequestDto request,
+        CancellationToken cancellationToken)
     {
-        var result = _authServicio.Login(request);
+        var result = await _authServicio.LoginAsync(request, cancellationToken);
         if (result is null)
         {
             return Unauthorized(new ProblemDetails

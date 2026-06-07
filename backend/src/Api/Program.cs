@@ -2,10 +2,12 @@ using System.Text;
 using Business.Auth;
 using Business.Services;
 using Data;
+using Data.Entities;
 using Data.Repositories;
 using Data.Seed;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -50,6 +52,8 @@ builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlite($"Data Source={dbPath}"));
 
 builder.Services.AddScoped<IProductoRepositorio, ProductoRepositorio>();
+builder.Services.AddScoped<IUsuarioRepositorio, UsuarioRepositorio>();
+builder.Services.AddScoped<IPasswordHasher, BcryptPasswordHasher>();
 builder.Services.AddScoped<IProductoServicio, ProductoServicio>();
 builder.Services.AddScoped<IAuthServicio, AuthServicio>();
 
@@ -80,6 +84,20 @@ using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
     db.Database.Migrate();
+
+    var admin = scope.ServiceProvider.GetRequiredService<IOptions<AdminSettings>>().Value;
+    var hasher = scope.ServiceProvider.GetRequiredService<IPasswordHasher>();
+    if (!db.Usuarios.Any(usuario => usuario.Username == admin.Username))
+    {
+        db.Usuarios.Add(new Usuario
+        {
+            Username = admin.Username,
+            PasswordHash = hasher.Hash(admin.Password),
+            Role = "Admin"
+        });
+        db.SaveChanges();
+    }
+
     DbSeeder.Seed(db);
 }
 
