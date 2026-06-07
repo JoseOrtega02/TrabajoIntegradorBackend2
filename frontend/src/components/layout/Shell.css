@@ -2,10 +2,13 @@
   min-height: 100vh;
   display: grid;
   grid-template-rows: auto 1fr auto;
+  --shell-gutter: 1rem;
+  --shell-max: 1200px;
 }
 
 .shell-header {
-  margin: 1rem;
+  margin: var(--shell-gutter) auto 0;
+  width: min(var(--shell-max), calc(100% - 2 * var(--shell-gutter)));
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
@@ -50,11 +53,14 @@
 }
 
 .shell-main {
-  padding: 0 1rem 2rem;
+  margin: 0 auto;
+  width: min(var(--shell-max), calc(100% - 2 * var(--shell-gutter)));
+  padding-bottom: 2rem;
 }
 
 .shell-footer {
-  margin: 0 1rem 1rem;
+  margin: 0 auto var(--shell-gutter);
+  width: min(var(--shell-max), calc(100% - 2 * var(--shell-gutter)));
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
