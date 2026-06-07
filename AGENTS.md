@@ -69,6 +69,8 @@
 | Layer rules and boundaries | @docs/architecture.md |
 | Core beliefs | @docs/design-docs/core-beliefs.md |
 | Product specs index | @docs/product-specs/index.md |
+| JWT admin auth ADR | @docs/adr/0002-jwt-admin-auth.md |
+| Ecommerce spec | @specs/2026-06-ecommerce-brutalist/spec.md |
 | Execution plans | @docs/PLANS.md |
 | Tech debt tracker | @docs/exec-plans/tech-debt-tracker.md |
 | Quality grading | @docs/QUALITY_SCORE.md |

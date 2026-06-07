@@ -8,13 +8,13 @@ Known technical debt and cleanup items. Agents may pick items here for dedicated
 |----|------|-------------|----------|
 | TD-002 | CI | No GitHub Actions workflow | Medium |
 | TD-003 | Tests | No test projects | Medium |
-| TD-004 | ADR | Layered architecture not yet recorded as ADR | Low |
+| TD-004 | ADR | Layered architecture not yet recorded as ADR (JWT auth: see ADR 0002) | Low |
 
 ## Resolved
 
 | ID | Resolution | Date |
 |----|------------|------|
-| TD-001 | Backend + frontend scaffolded with Producto ABM | 2026-06-07 |
+| TD-001 | Backend + frontend: Producto ABM + brutalist ecommerce (JWT, images) | 2026-06-07 |
 
 ## How to Add
 

@@ -69,10 +69,23 @@ This avoids path bugs when `dotnet run` is invoked from different working direct
 
 ## API ↔ Frontend
 
-- API serves JSON at `/api/*` (convention; adjust in spec if needed).
+- API serves JSON at `/api/*` and static product images at `/uploads/productos/*`.
 - CORS configured for Vite dev server origin during development.
-- Frontend uses environment variable for API base URL (e.g., `VITE_API_URL`).
+- Frontend uses `VITE_API_URL` (default `http://localhost:5005`).
+- Public catalog uses unauthenticated GET; admin sends `Authorization: Bearer <JWT>` on mutations.
+
+## Authentication
+
+- Seeded admin credentials in `appsettings.json` (override in Development / user secrets for production).
+- `POST /api/auth/login` returns JWT with `Admin` role.
+- Product POST/PUT/DELETE and image upload require `[Authorize(Roles = "Admin")]`.
+- ADR: @docs/adr/0002-jwt-admin-auth.md
 
 ## Current Status
 
-**App scaffolded** — layered backend (`backend/src/Api`, `Business`, `Data`) and React frontend (`frontend/`) implement Producto ABM per `specs/2026-06-trabajo-integrador/`. Run `make dev` for local development and `make verify` before marking work complete.
+**Implemented** — layered backend and React frontend ship:
+
+1. **Producto ABM** — REST CRUD, EF Core, SQLite (`specs/2026-06-trabajo-integrador/`)
+2. **Brutalist ecommerce** — bento storefront, cart, checkout, JWT admin, image uploads (`specs/2026-06-ecommerce-brutalist/`)
+
+Run `make dev` locally; `make verify` before marking work complete.

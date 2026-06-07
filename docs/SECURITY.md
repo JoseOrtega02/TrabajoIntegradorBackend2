@@ -19,11 +19,16 @@ Security guidelines for Trabajo Integrador.
 - Use parameterized queries via EF Core (default); no raw SQL string concatenation with user input.
 - SQLite file permissions: restrict on shared machines.
 
-## Authentication (when added)
+## Authentication
 
-- Document auth approach in an ADR before implementation.
-- Prefer established patterns (JWT, cookies) over custom schemes.
-- See product spec for auth requirements when provided.
+**Implemented:** JWT Bearer with seeded admin (development credentials in `appsettings.json`).
+
+- ADR: @docs/adr/0002-jwt-admin-auth.md
+- Spec: @specs/2026-06-ecommerce-brutalist/spec.md
+- Public GET on products; POST/PUT/DELETE and image upload require `Admin` role.
+- JWT stored in frontend `sessionStorage` — acceptable for dev/demo; use httpOnly cookies or short-lived tokens in production.
+- Rotate `Jwt:Key` and admin password via user secrets / env vars before any public deployment.
+- Validate uploaded file type and size on the server (jpg/png/webp, 5MB limit).
 
 ## Agent Guardrails
 

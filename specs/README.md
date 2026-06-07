@@ -29,6 +29,11 @@ specs/
 
 ## Status
 
-No active specs yet. First spec will be created when product requirements are provided.
+| Spec | Path |
+|------|------|
+| Trabajo Integrador — ABM Productos | @specs/2026-06-trabajo-integrador/ |
+| Brutalist Ecommerce + Auth | @specs/2026-06-ecommerce-brutalist/ |
+
+Both shipped. Index: @docs/product-specs/index.md
 
 Human guide (Spanish): @docs/product-specs/README.md

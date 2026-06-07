@@ -29,4 +29,9 @@ specs/2026-06-nombre-feature/
 
 ## Estado actual
 
-Todavía no hay specs de producto. La primera se creará cuando compartas los requisitos del trabajo integrador.
+| Spec | Estado |
+|------|--------|
+| [2026-06-trabajo-integrador](../../specs/2026-06-trabajo-integrador/) | Completada — ABM REST en capas |
+| [2026-06-ecommerce-brutalist](../../specs/2026-06-ecommerce-brutalist/) | Completada — tienda brutalista, carrito, JWT admin, imágenes |
+
+Para nuevas features, crear otra carpeta `specs/YYYY-MM-<slug>/` antes de codear.

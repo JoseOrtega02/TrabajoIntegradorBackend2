@@ -2,13 +2,13 @@
 
 Detailed architecture for Trabajo Integrador. Summary: @ARCHITECTURE.md
 
-## Projects (planned)
+## Projects
 
 | Project | Path | Responsibility |
 |---------|------|----------------|
-| Api | `backend/src/Api/` | HTTP, DI setup, middleware, CORS, Swagger |
-| Business | `backend/src/Business/` | Domain services, validation rules, interfaces |
-| Data | `backend/src/Data/` | Entities, DbContext, repositories, migrations |
+| Api | `backend/src/Api/` | HTTP, JWT auth, CORS, Swagger, static files (`wwwroot/uploads/`) |
+| Business | `backend/src/Business/` | Domain services, validation, JWT issuance (`AuthServicio`) |
+| Data | `backend/src/Data/` | Entities, DbContext, repositories, migrations, seed |
 
 Solution file: `backend/TrabajoIntegrador.slnx` (or `.sln`).
 
@@ -36,10 +36,12 @@ frontend ──HTTP──► Api
 
 ## Api Layer
 
-- Register services in `Program.cs` (or extension methods in `DependencyInjection/`).
-- Controllers return DTOs or simple models; avoid exposing EF entities directly.
+- Register services in `Program.cs`.
+- Controllers return DTOs; avoid exposing EF entities directly.
 - Use `[ApiController]` and attribute routing (`/api/[controller]`).
-- Global exception handler → ProblemDetails.
+- `[AllowAnonymous]` on public GET; `[Authorize(Roles = "Admin")]` on mutations.
+- `UseStaticFiles()` serves uploaded images from `wwwroot/uploads/productos/`.
+- Image upload: `POST /api/productos/{id}/imagen` with `IFormFile` (jpg/png/webp, max 5MB).
 
 ## Business Layer
 
@@ -78,8 +80,10 @@ dotnet ef database update \
 
 ## Frontend Layer
 
-- SPA in `frontend/`; dev server proxies or calls API via `VITE_API_URL`.
-- TypeScript types should mirror API contracts; regenerate or sync manually until OpenAPI client is added.
+- SPA in `frontend/`; calls API via `VITE_API_URL`.
+- React Router for storefront, cart, checkout, and protected admin routes.
+- TypeScript types mirror API DTOs in `src/types/`.
+- See @docs/FRONTEND.md for route map and brutalist UI conventions.
 
 ## Cross-Cutting Concerns
 
@@ -88,11 +92,12 @@ dotnet ef database update \
 | Logging | Api (middleware + ILogger injection) |
 | CORS | Api `Program.cs` |
 | Validation | Api (input) + Business (rules) |
-| Auth | Api middleware (when specified) |
+| Auth | JWT Bearer — @docs/adr/0002-jwt-admin-auth.md |
+| Static uploads | Api `wwwroot/uploads/productos/` |
 
 ## Enforcement (future)
 
-Once code exists, add:
+Code exists; optional improvements:
 
 - ArchUnitNET or custom tests verifying project references
 - `make verify` includes `dotnet build` and reference checks
