@@ -33,7 +33,12 @@ Specs implementadas:
 
 ## Harness de ingeniería
 
-Este repositorio sigue el enfoque de [Harness Engineering](https://openai.com/index/harness-engineering/):
+Este repositorio sigue el enfoque de **Harness Engineering**. Referencias:
+
+- [harness-engineering.ai](https://harness-engineering.ai/)
+- [OpenAI — Harness Engineering (es)](https://openai.com/es-419/index/harness-engineering/)
+
+En el repo:
 
 - **`AGENTS.md`** — mapa de instrucciones para agentes de IA (inglés, ~100 líneas).
 - **`docs/`** — documentación profunda con divulgación progresiva.
